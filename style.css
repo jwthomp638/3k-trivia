@@ -1,0 +1,137 @@
+/* Classic DOS / EGA Color Palette */
+:root {
+  --dos-bg: #000080;
+  --dos-panel: #0000aa;
+  --dos-border: #55ffff;
+  --dos-yellow: #ffff55;
+  --dos-white: #ffffff;
+  --dos-green: #55ff55;
+  --dos-red: #ff5555;
+  --dos-gray: #aaaaaa;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: #000022;
+  color: var(--dos-white);
+  font-family: "Consolas", "Courier New", monospace;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.dos-screen {
+  width: 100%;
+  max-width: 720px;
+  background-color: var(--dos-bg);
+  border: 4px double var(--dos-border);
+  padding: 24px;
+  box-shadow: 0 0 24px rgba(85, 255, 255, 0.2);
+}
+
+.dos-header {
+  text-align: center;
+  border-bottom: 2px solid var(--dos-border);
+  padding-bottom: 14px;
+  margin-bottom: 20px;
+}
+
+.dos-header h1 {
+  margin: 0 0 12px 0;
+  color: var(--dos-yellow);
+  letter-spacing: 2px;
+  font-size: 1.8rem;
+}
+
+.status-bar {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  color: var(--dos-border);
+  font-size: 0.95rem;
+}
+
+.dos-panel {
+  background-color: var(--dos-panel);
+  border: 2px solid var(--dos-white);
+  padding: 20px;
+}
+
+.question-text {
+  font-size: 1.2rem;
+  line-height: 1.5;
+  margin: 0 0 20px 0;
+  color: var(--dos-white);
+}
+
+.choices {
+  display: grid;
+  gap: 10px;
+}
+
+.choice-btn {
+  text-align: left;
+  background-color: var(--dos-bg);
+  color: var(--dos-white);
+  border: 2px solid var(--dos-gray);
+  padding: 12px 16px;
+  font-family: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.choice-btn:hover:not(:disabled) {
+  background-color: var(--dos-border);
+  color: #000000;
+  border-color: var(--dos-yellow);
+}
+
+.choice-btn.correct {
+  background-color: #006600;
+  border-color: var(--dos-green);
+  color: var(--dos-white);
+}
+
+.choice-btn.wrong {
+  background-color: #880000;
+  border-color: var(--dos-red);
+  color: var(--dos-white);
+}
+
+.choice-btn:disabled {
+  cursor: default;
+}
+
+.feedback {
+  min-height: 1.5em;
+  margin: 16px 0 0 0;
+  font-weight: bold;
+  color: var(--dos-yellow);
+}
+
+.dos-footer {
+  margin-top: 20px;
+  text-align: center;
+}
+
+.dos-btn {
+  background-color: var(--dos-yellow);
+  color: #000000;
+  border: 2px solid var(--dos-white);
+  padding: 10px 22px;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.dos-btn:hover {
+  background-color: var(--dos-border);
+}

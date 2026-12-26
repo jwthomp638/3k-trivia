@@ -1,0 +1,11 @@
+# Operating system junk files
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Editor and log files
+*.log
+.vscode/
+
+# Node.js packages (if added later)
+node_modules/
