@@ -3,34 +3,387 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>3K Trivia — Retro DOS Edition</title>
+  <title>3K Trivia — Retro-Modern Edition</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <main class="dos-screen">
-    <header class="dos-header">
-      <h1>╔══ 3K TRIVIA ══╗</h1>
-      <div class="status-bar">
-        <span id="category-label">CATEGORY: LOADING...</span>
-        <span id="score-label">SCORE: 0</span>
-        <span id="progress-label">Q 1 / 3</span>
+  <div class="app-shell">
+    <!-- Top Navigation Bar -->
+    <header class="top-bar">
+      <div class="brand" id="brand-home" role="button" tabindex="0" title="Return to Setup">
+        <span class="brand-badge">1984 → 2026</span>
+        <h1>3K TRIVIA</h1>
       </div>
+
+      <nav class="top-nav" aria-label="Main navigation">
+        <button class="nav-btn active" data-view="setup">Game Setup</button>
+        <button class="nav-btn" data-view="manager">Questions (<span id="nav-q-count">80</span>)</button>
+        <button class="nav-btn" data-view="leaderboard">Hall of Fame</button>
+        <button class="nav-btn sound-btn" id="sound-toggle-btn" title="Toggle Retro Sound Effects">
+          🔊 Sound: ON
+        </button>
+      </nav>
     </header>
 
-    <section class="dos-panel" id="question-panel">
-      <p id="question-text" class="question-text"></p>
-      <div id="choices" class="choices"></div>
-      <p id="feedback" class="feedback" aria-live="polite"></p>
+    <!-- ===================================================== -->
+    <!-- VIEW 1: GAME SETUP SCREEN                             -->
+    <!-- ===================================================== -->
+    <section id="view-setup" class="view active">
+      <div class="hero-card">
+        <p class="hero-kicker">RETRO-MODERN PARTY TRIVIA</p>
+        <h2>Spin the Reels. Crack the Blanks. Beat the Clock.</h2>
+        <p class="hero-desc">
+          Inspired by IBM's 1984 DOS classic <em>3-K Trivia</em>. Pull the 3-reel slot machine to roll your categories, watch for <strong>Jokers</strong> that multiply points, buy letter hints when you're stuck, and outscore the table!
+        </p>
+      </div>
+
+      <div class="setup-grid">
+        <!-- Players / Teams Panel -->
+        <div class="panel">
+          <div class="panel-header">
+            <h3>1. Players or Teams</h3>
+            <span class="pill">Local Hot-Seat</span>
+          </div>
+
+          <label class="field-label">How many players / teams?</label>
+          <div class="segmented" id="player-count-picker">
+            <button type="button" class="seg-btn" data-count="1">1 (Solo)</button>
+            <button type="button" class="seg-btn active" data-count="2">2</button>
+            <button type="button" class="seg-btn" data-count="3">3</button>
+            <button type="button" class="seg-btn" data-count="4">4</button>
+            <button type="button" class="seg-btn" data-count="5">5</button>
+            <button type="button" class="seg-btn" data-count="6">6</button>
+          </div>
+
+          <div id="player-names-list" class="player-names-list"></div>
+        </div>
+
+        <!-- Match Settings Panel -->
+        <div class="panel">
+          <div class="panel-header">
+            <h3>2. Match Rules</h3>
+            <span class="pill pill-amber">Customizable</span>
+          </div>
+
+          <div class="setting-group">
+            <label class="field-label" for="rounds-select">Rounds per Player</label>
+            <select id="rounds-select" class="input-field">
+              <option value="3">3 Rounds (Quick Match)</option>
+              <option value="5" selected>5 Rounds (Classic)</option>
+              <option value="8">8 Rounds (Extended)</option>
+              <option value="10">10 Rounds (Marathon)</option>
+            </select>
+          </div>
+
+          <div class="setting-group">
+            <label class="field-label" for="timer-select">Countdown Timer per Question</label>
+            <select id="timer-select" class="input-field">
+              <option value="20">20 Seconds (Fast)</option>
+              <option value="30" selected>30 Seconds (Standard)</option>
+              <option value="45">45 Seconds (Relaxed)</option>
+              <option value="60">60 Seconds (Casual)</option>
+              <option value="0">No Timer (Untimed)</option>
+            </select>
+          </div>
+
+          <div class="rules-summary">
+            <h4>Quick Rules Recap</h4>
+            <ul>
+              <li>Base question value: <strong>100 pts</strong> (<strong>200 pts</strong> with 1 Joker, <strong>300 pts</strong> with 2 Jokers).</li>
+              <li><strong>Buy Hint:</strong> reveals 1 blank letter and deducts <strong>20%</strong> of the question's starting value.</li>
+              <li><strong>Forgiving Checker:</strong> ignores capitalization, punctuation, and small typos.</li>
+            </ul>
+          </div>
+
+          <button id="start-game-btn" class="btn btn-primary btn-large">
+            ▶ START 3K TRIVIA
+          </button>
+        </div>
+      </div>
     </section>
 
-    <footer class="dos-footer">
-      <button id="next-btn" class="dos-btn" hidden>NEXT QUESTION [ENTER]</button>
-      <button id="restart-btn" class="dos-btn" hidden>PLAY AGAIN</button>
-    </footer>
-  </main>
+    <!-- ===================================================== -->
+    <!-- VIEW 2: ACTIVE GAMEPLAY SCREEN                        -->
+    <!-- ===================================================== -->
+    <section id="view-play" class="view">
+      <!-- Live Scoreboard Strip -->
+      <div class="scoreboard-bar">
+        <div class="round-chip" id="round-indicator">ROUND 1 / 5</div>
+        <div id="scoreboard-players" class="scoreboard-players"></div>
+        <button id="quit-match-btn" class="btn btn-ghost btn-small" title="End current game">
+          Exit Match
+        </button>
+      </div>
 
-  <!-- Data file loaded first, then game logic -->
+      <!-- Turn Banner -->
+      <div class="turn-banner">
+        <span class="turn-label">UP NEXT:</span>
+        <strong id="active-player-name">Player 1</strong>
+        <span id="turn-instruction" class="turn-instruction">Pull the lever to spin the category reels!</span>
+      </div>
+
+      <!-- PHASE A: 3-REEL SLOT MACHINE -->
+      <div id="phase-slot" class="slot-cabinet">
+        <div class="slot-marquee">
+          <span>★ CATEGORY SLOT MACHINE ★</span>
+          <span id="joker-status-banner" class="joker-status" hidden>★ JOKER ACTIVE — DOUBLE POINTS! ★</span>
+        </div>
+
+        <div class="reels-row" id="reels-row">
+          <button type="button" class="reel-window" data-reel="0" disabled>
+            <span class="reel-num">REEL 1</span>
+            <span class="reel-value">READY</span>
+            <span class="reel-sub">Pull lever to spin</span>
+          </button>
+          <button type="button" class="reel-window" data-reel="1" disabled>
+            <span class="reel-num">REEL 2</span>
+            <span class="reel-value">READY</span>
+            <span class="reel-sub">Pull lever to spin</span>
+          </button>
+          <button type="button" class="reel-window" data-reel="2" disabled>
+            <span class="reel-num">REEL 3</span>
+            <span class="reel-value">READY</span>
+            <span class="reel-sub">Pull lever to spin</span>
+          </button>
+        </div>
+
+        <div class="slot-controls">
+          <button id="pull-lever-btn" class="btn btn-primary btn-large">
+            🎰 PULL LEVER [SPACE]
+          </button>
+          <p id="slot-helper-text" class="helper-text">
+            Watch for the <strong>JOKER</strong> — it narrows your choices and multiplies your points!
+          </p>
+        </div>
+      </div>
+
+      <!-- PHASE B: QUESTION, LETTER BLANKS, HINTS & TIMER -->
+      <div id="phase-question" class="question-cabinet" hidden>
+        <div class="q-meta-bar">
+          <div class="q-badges">
+            <span id="q-category-badge" class="pill pill-cyan">SCIENCE</span>
+            <span id="q-joker-badge" class="pill pill-amber" hidden>★ 2X JOKER</span>
+          </div>
+
+          <div class="q-stats">
+            <div class="points-box">
+              <span class="stat-label">WORTH</span>
+              <span id="q-points-value" class="stat-value">100 PTS</span>
+            </div>
+            <div class="timer-box" id="timer-box">
+              <span class="stat-label">TIME</span>
+              <span id="timer-text" class="stat-value">00:30</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Countdown Bar -->
+        <div class="timer-track" id="timer-track">
+          <div class="timer-fill" id="timer-fill"></div>
+        </div>
+
+        <!-- Question Text -->
+        <div class="q-prompt-box">
+          <p id="q-text" class="q-text"></p>
+        </div>
+
+        <!-- Letter Blank Board -->
+        <div class="blanks-section">
+          <div class="blanks-header">
+            <span class="blanks-label">ANSWER BLANKS</span>
+            <span id="blanks-meta" class="blanks-meta"></span>
+          </div>
+          <div id="letter-board" class="letter-board" aria-label="Answer letter blanks"></div>
+        </div>
+
+        <!-- Player Answer Input Form -->
+        <form id="answer-form" class="answer-form" autocomplete="off">
+          <input
+            type="text"
+            id="answer-input"
+            class="input-field answer-input"
+            placeholder="Type your answer and press Enter..."
+            spellcheck="false"
+          />
+          <button type="submit" id="submit-answer-btn" class="btn btn-primary">
+            Submit Answer
+          </button>
+        </form>
+
+        <!-- Action Row: Buy Hint / Give Up -->
+        <div class="q-action-row" id="q-action-row">
+          <button type="button" id="buy-hint-btn" class="btn btn-amber">
+            💡 Buy Letter Hint (-20 pts)
+          </button>
+          <button type="button" id="give-up-btn" class="btn btn-ghost">
+            Pass / Reveal Answer
+          </button>
+        </div>
+
+        <!-- Feedback & Next Turn -->
+        <div id="turn-feedback" class="turn-feedback" hidden>
+          <p id="feedback-message" class="feedback-message"></p>
+          <p id="feedback-sub" class="feedback-sub"></p>
+          <button type="button" id="next-turn-btn" class="btn btn-primary btn-large">
+            Next Turn →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- VIEW 3: GAME OVER / FINAL PODIUM                      -->
+    <!-- ===================================================== -->
+    <section id="view-gameover" class="view">
+      <div class="panel gameover-panel">
+        <p class="hero-kicker">MATCH COMPLETE</p>
+        <h2 id="winner-headline">🏆 Player 1 Wins!</h2>
+        <p id="winner-subtext" class="helper-text"></p>
+
+        <div id="final-standings" class="standings-list"></div>
+
+        <div class="gameover-actions">
+          <button id="play-again-btn" class="btn btn-primary btn-large">
+            ↻ Play Again (Same Players)
+          </button>
+          <button id="new-setup-btn" class="btn btn-secondary">
+            Change Players / Rules
+          </button>
+          <button id="goto-leaderboard-btn" class="btn btn-ghost">
+            🏆 View Hall of Fame
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- VIEW 4: CUSTOM QUESTION MANAGER                       -->
+    <!-- ===================================================== -->
+    <section id="view-manager" class="view">
+      <div class="manager-grid">
+        <!-- Add / Edit Form -->
+        <div class="panel">
+          <div class="panel-header">
+            <h3 id="qm-form-title">Add New Trivia Question</h3>
+            <button type="button" id="qm-cancel-edit" class="btn btn-ghost btn-small" hidden>
+              Cancel Edit
+            </button>
+          </div>
+
+          <form id="qm-form" class="qm-form">
+            <input type="hidden" id="qm-edit-id" value="" />
+
+            <div class="setting-group">
+              <label class="field-label" for="qm-category">Category</label>
+              <select id="qm-category" class="input-field" required></select>
+            </div>
+
+            <div class="setting-group">
+              <label class="field-label" for="qm-question">Question</label>
+              <textarea
+                id="qm-question"
+                class="input-field"
+                rows="3"
+                placeholder="e.g., What classic IBM midrange system preceded the iSeries?"
+                required
+              ></textarea>
+            </div>
+
+            <div class="setting-group">
+              <label class="field-label" for="qm-answer">Primary Answer (shown in letter blanks)</label>
+              <input
+                type="text"
+                id="qm-answer"
+                class="input-field"
+                placeholder="e.g., AS/400"
+                required
+              />
+            </div>
+
+            <div class="setting-group">
+              <label class="field-label" for="qm-aliases">Alternate Accepted Answers (optional, comma-separated)</label>
+              <input
+                type="text"
+                id="qm-aliases"
+                class="input-field"
+                placeholder="e.g., AS400, System/38"
+              />
+            </div>
+
+            <button type="submit" id="qm-save-btn" class="btn btn-primary">
+              + Save Question
+            </button>
+          </form>
+
+          <hr class="divider" />
+
+          <div class="qm-utilities">
+            <h4>Backup &amp; Restore</h4>
+            <p class="helper-text">
+              Your custom questions are automatically saved in this browser. Export a backup file anytime to share or move them.
+            </p>
+            <div class="utility-btns">
+              <button type="button" id="qm-export-btn" class="btn btn-secondary btn-small">
+                ⬇ Export JSON
+              </button>
+              <label class="btn btn-secondary btn-small file-label">
+                ⬆ Import JSON
+                <input type="file" id="qm-import-input" accept=".json" hidden />
+              </label>
+              <button type="button" id="qm-reset-btn" class="btn btn-danger btn-small">
+                ↺ Reset to 80 Defaults
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Question Browser / Table -->
+        <div class="panel">
+          <div class="panel-header">
+            <h3>Question Bank (<span id="qm-filtered-count">0</span>)</h3>
+          </div>
+
+          <div class="qm-filters">
+            <select id="qm-filter-category" class="input-field">
+              <option value="ALL">All Categories</option>
+            </select>
+            <input
+              type="search"
+              id="qm-search"
+              class="input-field"
+              placeholder="Search questions or answers..."
+            />
+          </div>
+
+          <div id="qm-list" class="qm-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- VIEW 5: HALL OF FAME LEADERBOARD                      -->
+    <!-- ===================================================== -->
+    <section id="view-leaderboard" class="view">
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h3>🏆 3K Trivia Hall of Fame</h3>
+            <p class="helper-text">Top scores saved in this browser across all matches.</p>
+          </div>
+          <button type="button" id="clear-leaderboard-btn" class="btn btn-danger btn-small">
+            Clear Hall of Fame
+          </button>
+        </div>
+
+        <div id="leaderboard-table-wrap"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Scripts loaded in clean dependency order -->
   <script src="questions.js"></script>
+  <script src="storage.js"></script>
+  <script src="sound.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
