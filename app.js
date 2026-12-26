@@ -140,7 +140,7 @@
     sfxToggleBtn.textContent = sfxOn ? "🔊 SFX: ON" : "🔇 SFX: OFF";
     sfxToggleBtn.classList.toggle("is-on", sfxOn);
 
-    musicToggleBtn.textContent = musicOn ? "🎵 Lounge: ON" : "🎵 Lounge: OFF";
+    musicToggleBtn.textContent = musicOn ? "🎷 Lounge: ON" : "🎷 Lounge: OFF";
     musicToggleBtn.classList.toggle("is-on", musicOn);
 
     volumeSlider.value = String(SoundFX.getVolume());

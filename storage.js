@@ -110,8 +110,8 @@ const Storage = {
 
   getVolume() {
     const saved = localStorage.getItem(STORAGE_KEYS.VOLUME);
-    const num = saved === null ? 0.7 : Number(saved);
-    return Number.isFinite(num) ? Math.min(1, Math.max(0, num)) : 0.7;
+    const num = saved === null ? 0.85 : Number(saved);
+    return Number.isFinite(num) ? Math.min(1, Math.max(0, num)) : 0.85;
   },
 
   setVolume(val) {
