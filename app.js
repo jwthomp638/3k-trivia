@@ -649,6 +649,7 @@
     phaseSlot.hidden = true;
     phaseQuestion.hidden = false;
     stealBanner.hidden = true;
+    stealBannerText.textContent = "";
     qStealBadge.hidden = true;
     turnFeedback.hidden = true;
     inlineNotice.hidden = true;
@@ -1029,6 +1030,8 @@
     getActivePlayer().turns += 1;
 
     stealBanner.hidden = true;
+    stealBannerText.textContent = "";
+    qStealBadge.hidden = true;
     inlineNotice.hidden = true;
     answerForm.hidden = true;
     qActionRow.hidden = true;
