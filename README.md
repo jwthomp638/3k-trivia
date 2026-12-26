@@ -11,7 +11,9 @@ Inspired by IBM's 1984 DOS classic *3-K Trivia* (Zee Programming / IBM Personall
 - **Forgiving Answer Checker:** ignores capitalization, punctuation, leading articles ("the/a/an"), and minor spelling typos while keeping numbers exact.
 - **Built-in Question Manager:** add, edit, search, delete, export, or import custom questions right in the browser (saved automatically).
 - **Hall of Fame Leaderboard:** tracks top scores in your browser across matches.
-- **Optional Retro Sound Effects:** synthesized slot spins, Joker fanfares, hint blips, and timer ticks (toggleable anytime).
+- **High-Stakes Scoring & Question Steal:** Guessing wrong deducts the question's current points (passing safely or timing out = `0 pts`), and the next contestant gets a 12-second **Question Steal** chance with revealed hint tiles intact!
+- **Vegas Casino Audio & Lounge Music:** Synthesized mechanical lever pulls, reel ratchets, coin-shower jackpot cascades, tile-flip dings, campy sad trombones, and optional retro Vegas lounge background music (independent SFX, Music, and Volume controls).
+- **Gold Coins & Confetti Celebrations:** Spinning casino coins and confetti rain down on Joker jackpots, successful steals, and the Game Over podium.
 
 ## Project Files (Plain-English Map)
 

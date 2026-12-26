@@ -86,6 +86,16 @@ body {
   padding: 20px 18px 56px;
 }
 
+/* Fullscreen Falling Gold Coins & Vegas Confetti Overlay */
+.celebration-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 950;
+}
+
 /* ============================================================================
    CHASING MARQUEE LIGHT BULB BORDER COMPONENT
    ============================================================================ */
@@ -244,7 +254,34 @@ body {
 
 .sound-btn {
   font-family: var(--font-retro);
-  font-size: 0.8rem;
+  font-size: 0.78rem;
+  padding: 7px 12px;
+}
+
+.audio-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(10, 3, 12, 0.55);
+  border: 1.5px solid var(--brass-soft);
+  border-radius: 999px;
+  padding: 3px 10px 3px 4px;
+}
+
+.audio-controls .sound-btn {
+  border-width: 1.5px;
+}
+
+.audio-controls .sound-btn.is-on {
+  background: rgba(245, 191, 66, 0.2);
+  border-color: var(--gold);
+  color: var(--gold-bright);
+}
+
+.volume-slider {
+  width: 72px;
+  accent-color: var(--gold);
+  cursor: pointer;
 }
 
 /* ============================================================================
@@ -706,6 +743,17 @@ textarea.input-field {
   font-size: 1rem;
 }
 
+.score-pill .p-score.negative {
+  color: #ff809b;
+}
+
+.score-pill.stealing-player {
+  background: linear-gradient(180deg, rgba(255, 79, 139, 0.35), rgba(112, 13, 50, 0.85));
+  border-color: var(--gold-bright);
+  box-shadow: 0 0 18px rgba(255, 79, 139, 0.65);
+  transform: scale(1.06);
+}
+
 .turn-banner {
   display: flex;
   align-items: center;
@@ -1058,6 +1106,30 @@ textarea.input-field {
   box-shadow:
     0 0 0 2px #4c2a07,
     0 14px 40px rgba(0, 0, 0, 0.5);
+}
+
+.steal-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  background: linear-gradient(90deg, #a81b52 0%, #ff4f8b 50%, #a81b52 100%);
+  border: 2px solid var(--gold-bright);
+  border-radius: 12px;
+  padding: 10px 16px;
+  margin-bottom: 16px;
+  color: #ffffff;
+  font-weight: 700;
+  box-shadow: 0 0 22px rgba(255, 79, 139, 0.55);
+  animation: jokerPulse 0.75s ease-in-out infinite alternate;
+}
+
+.steal-tag {
+  font-family: var(--font-display);
+  letter-spacing: 1px;
+  color: var(--gold-bright);
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.45);
 }
 
 .q-meta-bar {

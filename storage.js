@@ -1,9 +1,11 @@
-// Browser local storage layer (acts like two small local tables: Questions & Hall of Fame)
+// Browser local storage layer (Questions, Hall of Fame, and Audio Settings)
 const STORAGE_KEYS = {
   QUESTIONS: "3k_trivia_questions_v1",
   KNOWN_DEFAULTS: "3k_trivia_known_defaults_v1",
   LEADERBOARD: "3k_trivia_leaderboard_v1",
-  SOUND: "3k_trivia_sound_v1"
+  SFX: "3k_trivia_sound_v1",
+  MUSIC: "3k_trivia_music_v1",
+  VOLUME: "3k_trivia_volume_v1"
 };
 
 const Storage = {
@@ -73,7 +75,7 @@ const Storage = {
     const current = this.getLeaderboard();
     const combined = [...current, ...entries]
       .sort((a, b) => b.score - a.score || b.correct - a.correct)
-      .slice(0, 25); // Keep top 25 scores
+      .slice(0, 25);
     try {
       localStorage.setItem(STORAGE_KEYS.LEADERBOARD, JSON.stringify(combined));
     } catch (err) {
@@ -86,12 +88,33 @@ const Storage = {
     localStorage.removeItem(STORAGE_KEYS.LEADERBOARD);
   },
 
-  getSoundEnabled() {
-    const saved = localStorage.getItem(STORAGE_KEYS.SOUND);
+  // Audio Settings
+  getSfxEnabled() {
+    const saved = localStorage.getItem(STORAGE_KEYS.SFX);
     return saved === null ? true : saved === "true";
   },
 
-  setSoundEnabled(enabled) {
-    localStorage.setItem(STORAGE_KEYS.SOUND, String(enabled));
+  setSfxEnabled(enabled) {
+    localStorage.setItem(STORAGE_KEYS.SFX, String(enabled));
+  },
+
+  getMusicEnabled() {
+    const saved = localStorage.getItem(STORAGE_KEYS.MUSIC);
+    // Default lounge music OFF until toggled on (browser autoplay friendly, one click to turn on!)
+    return saved === null ? false : saved === "true";
+  },
+
+  setMusicEnabled(enabled) {
+    localStorage.setItem(STORAGE_KEYS.MUSIC, String(enabled));
+  },
+
+  getVolume() {
+    const saved = localStorage.getItem(STORAGE_KEYS.VOLUME);
+    const num = saved === null ? 0.7 : Number(saved);
+    return Number.isFinite(num) ? Math.min(1, Math.max(0, num)) : 0.7;
+  },
+
+  setVolume(val) {
+    localStorage.setItem(STORAGE_KEYS.VOLUME, String(val));
   }
 };

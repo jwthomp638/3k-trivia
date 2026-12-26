@@ -23,14 +23,18 @@
   };
 
   const navBtns = document.querySelectorAll(".nav-btn[data-view]");
-  const soundToggleBtn = $("sound-toggle-btn");
+  const sfxToggleBtn = $("sfx-toggle-btn");
+  const musicToggleBtn = $("music-toggle-btn");
+  const volumeSlider = $("volume-slider");
   const navQCount = $("nav-q-count");
+  const celebrationCanvas = $("celebration-canvas");
 
   // Setup DOM
   const playerCountPicker = $("player-count-picker");
   const playerNamesList = $("player-names-list");
   const roundsSelect = $("rounds-select");
   const timerSelect = $("timer-select");
+  const stealSelect = $("steal-select");
   const startGameBtn = $("start-game-btn");
 
   // Play DOM
@@ -50,8 +54,11 @@
 
   // Question DOM
   const phaseQuestion = $("phase-question");
+  const stealBanner = $("steal-banner");
+  const stealBannerText = $("steal-banner-text");
   const qCategoryBadge = $("q-category-badge");
   const qJokerBadge = $("q-joker-badge");
+  const qStealBadge = $("q-steal-badge");
   const qPointsValue = $("q-points-value");
   const timerBox = $("timer-box");
   const timerText = $("timer-text");
@@ -127,9 +134,16 @@
     if (name === "leaderboard") renderLeaderboard();
   }
 
-  function updateSoundButton() {
-    const on = SoundFX.isEnabled();
-    soundToggleBtn.textContent = on ? "🔊 Sound: ON" : "🔇 Sound: OFF";
+  function updateAudioControls() {
+    const sfxOn = SoundFX.isSfxEnabled();
+    const musicOn = SoundFX.isMusicEnabled();
+    sfxToggleBtn.textContent = sfxOn ? "🔊 SFX: ON" : "🔇 SFX: OFF";
+    sfxToggleBtn.classList.toggle("is-on", sfxOn);
+
+    musicToggleBtn.textContent = musicOn ? "🎵 Lounge: ON" : "🎵 Lounge: OFF";
+    musicToggleBtn.classList.toggle("is-on", musicOn);
+
+    volumeSlider.value = String(SoundFX.getVolume());
   }
 
   function updateQuestionCountBadge() {
@@ -148,10 +162,119 @@
     showView("setup");
   });
 
-  soundToggleBtn.addEventListener("click", () => {
-    SoundFX.toggle();
-    updateSoundButton();
+  sfxToggleBtn.addEventListener("click", () => {
+    SoundFX.toggleSfx();
+    updateAudioControls();
   });
+
+  musicToggleBtn.addEventListener("click", () => {
+    SoundFX.toggleMusic();
+    updateAudioControls();
+  });
+
+  volumeSlider.addEventListener("input", () => {
+    SoundFX.setVolume(volumeSlider.value);
+  });
+
+  // ==========================================================================
+  // FALLING GOLD CASINO COINS & VEGAS CONFETTI ANIMATION
+  // ==========================================================================
+  let celebrationAnimId = null;
+
+  function triggerCelebration(intensity = "jackpot") {
+    const ctx = celebrationCanvas.getContext("2d");
+    if (!ctx) return;
+
+    const dpr = window.devicePixelRatio || 1;
+    const width = window.innerWidth;
+    const height = window.innerHeight;
+    celebrationCanvas.width = width * dpr;
+    celebrationCanvas.height = height * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    if (celebrationAnimId) cancelAnimationFrame(celebrationAnimId);
+
+    const count = intensity === "podium" ? 110 : 65;
+    const confettiColors = ["#ff4f8b", "#2ee6d6", "#ffe285", "#34e08a", "#ffffff"];
+    const particles = [];
+
+    for (let i = 0; i < count; i++) {
+      const isCoin = i % 2 === 0;
+      particles.push({
+        isCoin,
+        x: Math.random() * width,
+        y: -20 - Math.random() * (height * 0.45),
+        vx: (Math.random() - 0.5) * 3.2,
+        vy: 2.5 + Math.random() * 4.2,
+        gravity: 0.08 + Math.random() * 0.05,
+        size: isCoin ? 12 + Math.random() * 7 : 7 + Math.random() * 6,
+        spin: Math.random() * Math.PI * 2,
+        spinSpeed: 0.08 + Math.random() * 0.14,
+        color: confettiColors[i % confettiColors.length],
+        symbol: i % 4 === 0 ? "★" : "$"
+      });
+    }
+
+    function frame() {
+      ctx.clearRect(0, 0, width, height);
+      let active = 0;
+
+      for (const p of particles) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += p.gravity;
+        p.spin += p.spinSpeed;
+
+        if (p.y < height + 40) {
+          active += 1;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+
+          if (p.isCoin) {
+            const scaleX = Math.max(0.18, Math.abs(Math.cos(p.spin)));
+            ctx.scale(scaleX, 1);
+
+            // Outer gold rim
+            ctx.beginPath();
+            ctx.arc(0, 0, p.size, 0, Math.PI * 2);
+            ctx.fillStyle = "#f5bf42";
+            ctx.fill();
+            ctx.lineWidth = 2.5;
+            ctx.strokeStyle = "#fff3b0";
+            ctx.stroke();
+
+            // Inner shiny face
+            ctx.beginPath();
+            ctx.arc(0, 0, p.size * 0.72, 0, Math.PI * 2);
+            ctx.fillStyle = "#ffd966";
+            ctx.fill();
+
+            // Coin stamp
+            ctx.fillStyle = "#8a5204";
+            ctx.font = `bold ${Math.round(p.size * 0.95)}px sans-serif`;
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillText(p.symbol, 0, 1);
+          } else {
+            ctx.rotate(p.spin);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.65);
+          }
+
+          ctx.restore();
+        }
+      }
+
+      if (active > 0) {
+        celebrationAnimId = requestAnimationFrame(frame);
+      } else {
+        ctx.clearRect(0, 0, width, height);
+        celebrationAnimId = null;
+      }
+    }
+
+    celebrationAnimId = requestAnimationFrame(frame);
+  }
 
   // ==========================================================================
   // SETUP SCREEN
@@ -221,13 +344,14 @@
       const raw = inputs[idx] ? inputs[idx].value.trim() : savedPlayerNames[idx];
       const name = raw || `Player ${idx + 1}`;
       savedPlayerNames[idx] = name;
-      return { name, score: 0, correct: 0, hintsUsed: 0, turns: 0 };
+      return { name, score: 0, correct: 0, steals: 0, hintsUsed: 0, turns: 0 };
     });
 
     match = {
       players,
       totalRounds: Number(roundsSelect.value),
       timerSeconds: Number(timerSelect.value),
+      stealEnabled: stealSelect.value === "on",
       currentRound: 1,
       currentPlayerIndex: 0,
       usedQuestionIds: new Set(),
@@ -248,22 +372,35 @@
     roundIndicator.textContent = `ROUND ${match.currentRound} / ${match.totalRounds}`;
     scoreboardPlayers.innerHTML = "";
 
+    const isSteal = Boolean(match.turn && match.turn.isSteal && !match.turn.finished);
+    const stealerIdx = isSteal ? match.turn.stealerIndex : -1;
+
     match.players.forEach((player, idx) => {
       const pill = document.createElement("div");
-      pill.className = "score-pill" + (idx === match.currentPlayerIndex ? " active-player" : "");
+      let cls = "score-pill";
+      if (isSteal && idx === stealerIdx) {
+        cls += " stealing-player";
+      } else if (!isSteal && idx === match.currentPlayerIndex) {
+        cls += " active-player";
+      }
+      pill.className = cls;
 
       const nameSpan = document.createElement("span");
       nameSpan.textContent = player.name;
 
       const scoreSpan = document.createElement("span");
-      scoreSpan.className = "p-score";
+      scoreSpan.className = "p-score" + (player.score < 0 ? " negative" : "");
       scoreSpan.textContent = `${player.score}`;
 
       pill.append(nameSpan, scoreSpan);
       scoreboardPlayers.appendChild(pill);
     });
 
-    activePlayerName.textContent = getActivePlayer().name;
+    if (isSteal) {
+      activePlayerName.textContent = `${match.players[stealerIdx].name} (STEAL!)`;
+    } else {
+      activePlayerName.textContent = getActivePlayer().name;
+    }
   }
 
   function beginTurn() {
@@ -350,6 +487,7 @@
     pullLeverBtn.disabled = true;
     slotLeverHandle.disabled = true;
     slotLeverHandle.classList.add("pulled");
+    SoundFX.leverPull();
     turnInstruction.textContent = "Reels are spinning — good luck!";
 
     // Spring the red ball-top handle back upright after the pull
@@ -496,17 +634,22 @@
       maskIndices,
       revealedIndices: new Set(),
       finished: false,
-      wrongGuesses: 0
+      isSteal: false,
+      stealerIndex: -1
     };
 
     phaseSlot.hidden = true;
     phaseQuestion.hidden = false;
+    stealBanner.hidden = true;
+    qStealBadge.hidden = true;
     turnFeedback.hidden = true;
     inlineNotice.hidden = true;
     answerForm.hidden = false;
     qActionRow.hidden = false;
+    buyHintBtn.hidden = false;
+    giveUpBtn.textContent = "Pass Safely (0 pts)";
 
-    turnInstruction.textContent = "Type your answer before the timer hits zero — or buy a letter hint!";
+    turnInstruction.textContent = `Answer for +${basePoints} pts — careful, a wrong guess loses the points!`;
 
     qCategoryBadge.textContent = category.toUpperCase();
     if (multiplier > 1) {
@@ -523,7 +666,7 @@
 
     updatePointsAndHintUI();
     renderLetterBoard("playing");
-    startCountdownTimer();
+    startCountdownTimer(match.timerSeconds);
 
     // Focus input immediately so player can start typing
     setTimeout(() => answerInput.focus(), 40);
@@ -634,9 +777,9 @@
 
   buyHintBtn.addEventListener("click", buyHint);
 
-  function startCountdownTimer() {
+  function startCountdownTimer(seconds) {
     clearTimers();
-    const totalSec = match.timerSeconds;
+    const totalSec = seconds;
 
     if (totalSec <= 0) {
       timerText.textContent = "OFF";
@@ -666,7 +809,7 @@
         timerFill.className = "timer-fill danger";
         if (remainingSec !== lastBeepSecond) {
           lastBeepSecond = remainingSec;
-          SoundFX.timerTick();
+          SoundFX.timerTick(remainingSec % 2 === 0);
         }
       } else if (remainingSec <= 10) {
         timerFill.className = "timer-fill warn";
@@ -674,7 +817,7 @@
 
       if (remainingMs <= 0) {
         clearTimers();
-        concludeTurn(false, "TIME'S UP!");
+        handleNoGuessOutcome("timeout");
       }
     }
 
@@ -741,6 +884,77 @@
     return false;
   }
 
+  function canOfferSteal() {
+    return (
+      match &&
+      match.stealEnabled &&
+      match.players.length > 1 &&
+      match.turn &&
+      !match.turn.isSteal
+    );
+  }
+
+  function beginStealPhase(reasonText) {
+    clearTimers();
+    const t = match.turn;
+    t.isSteal = true;
+    t.stealerIndex = (match.currentPlayerIndex + 1) % match.players.length;
+
+    const stealer = match.players[t.stealerIndex];
+    const stealSeconds = match.timerSeconds > 0 ? 12 : 0;
+
+    SoundFX.stealAlert();
+    renderScoreboard();
+
+    stealBanner.hidden = false;
+    stealBannerText.textContent = `${reasonText} ${stealer.name} can STEAL for +${t.currentPoints} pts (wrong guess = -${t.currentPoints} pts)!`;
+    qStealBadge.hidden = false;
+
+    turnInstruction.textContent =
+      stealSeconds > 0
+        ? `⚡ ${stealer.name} has ${stealSeconds} seconds to steal the board — or Decline safely!`
+        : `⚡ ${stealer.name} can steal the board — or Decline safely!`;
+
+    buyHintBtn.hidden = true;
+    giveUpBtn.textContent = "Decline Steal (0 pts)";
+    inlineNotice.hidden = true;
+
+    answerInput.value = "";
+    answerInput.disabled = false;
+    submitAnswerBtn.disabled = false;
+
+    startCountdownTimer(stealSeconds);
+    setTimeout(() => answerInput.focus(), 40);
+  }
+
+  function handleNoGuessOutcome(kind) {
+    const t = match.turn;
+    const responder = t.isSteal ? match.players[t.stealerIndex] : getActivePlayer();
+
+    if (canOfferSteal()) {
+      const reason =
+        kind === "timeout"
+          ? `${responder.name} ran out of time (0 pts).`
+          : `${responder.name} passed safely (0 pts).`;
+      beginStealPhase(reason);
+      return;
+    }
+
+    const headline = t.isSteal
+      ? kind === "timeout"
+        ? "STEAL CLOCK EXPIRED!"
+        : "STEAL DECLINED"
+      : kind === "timeout"
+      ? "TIME'S UP!"
+      : "PASSED SAFELY (0 PTS)";
+
+    concludeTurn({
+      wasCorrect: false,
+      headline,
+      subtext: `The answer was: ${t.question.answer}`
+    });
+  }
+
   answerForm.addEventListener("submit", (e) => {
     e.preventDefault();
     if (!match || match.phase !== "question" || match.turn.finished) return;
@@ -748,64 +962,86 @@
     const guess = answerInput.value.trim();
     if (!guess) return;
 
-    if (isAnswerMatch(guess, match.turn.question)) {
-      concludeTurn(true, `★ DING DING DING! +${match.turn.currentPoints} POINTS! ★`);
-    } else {
-      // Wrong guess while clock is still running: small penalty, let them retry or buy a hint
-      SoundFX.wrong();
-      match.turn.wrongGuesses += 1;
-      const missPenalty = 10;
-      if (match.turn.currentPoints > match.turn.minPoints) {
-        match.turn.currentPoints = Math.max(
-          match.turn.minPoints,
-          match.turn.currentPoints - missPenalty
-        );
+    const t = match.turn;
+    const responder = t.isSteal ? match.players[t.stealerIndex] : getActivePlayer();
+
+    if (isAnswerMatch(guess, t.question)) {
+      responder.score += t.currentPoints;
+      if (t.isSteal) {
+        responder.steals += 1;
+        concludeTurn({
+          wasCorrect: true,
+          celebration: "steal",
+          headline: `⚡ STOLEN BY ${responder.name.toUpperCase()}! +${t.currentPoints} PTS! ⚡`,
+          subtext: `${responder.name} snatched "${t.question.answer}" right off the board!`
+        });
+      } else {
+        responder.correct += 1;
+        const isJokerWin = t.multiplier > 1;
+        concludeTurn({
+          wasCorrect: true,
+          celebration: isJokerWin ? "jackpot" : "none",
+          headline: isJokerWin
+            ? `🎰 JOKER JACKPOT! +${t.currentPoints} POINTS! 🎰`
+            : `★ DING DING DING! +${t.currentPoints} POINTS! ★`,
+          subtext: `${responder.name} nailed "${t.question.answer}"!`
+        });
       }
-      updatePointsAndHintUI();
+    } else {
+      // High-stakes Vegas rule: a wrong guess loses the question's current point value!
+      responder.score -= t.currentPoints;
+      renderScoreboard();
 
-      inlineNotice.textContent = `Not quite ("${guess}") — try again or buy a hint! (-${missPenalty} pts)`;
-      inlineNotice.hidden = false;
-
-      answerInput.classList.remove("shake");
-      void answerInput.offsetWidth; // trigger reflow for animation
-      answerInput.classList.add("shake");
-      answerInput.select();
+      if (canOfferSteal()) {
+        beginStealPhase(`${responder.name} guessed "${guess}" and LOST ${t.currentPoints} pts!`);
+      } else {
+        concludeTurn({
+          wasCorrect: false,
+          headline: t.isSteal
+            ? `STEAL MISSED! ${responder.name} LOSES ${t.currentPoints} PTS!`
+            : `WRONG GUESS! -${t.currentPoints} POINTS!`,
+          subtext: `"${guess}" wasn't it — the answer was: ${t.question.answer}`
+        });
+      }
     }
   });
 
   giveUpBtn.addEventListener("click", () => {
     if (!match || match.phase !== "question" || match.turn.finished) return;
-    concludeTurn(false, "PASSED");
+    handleNoGuessOutcome("pass");
   });
 
-  function concludeTurn(wasCorrect, headline) {
+  function concludeTurn({ wasCorrect, headline, subtext, celebration = "none" }) {
     clearTimers();
     const t = match.turn;
     t.finished = true;
     match.phase = "turn-end";
 
-    const player = getActivePlayer();
-    player.turns += 1;
+    // Regular turn count increments once for the player whose turn it originally was
+    getActivePlayer().turns += 1;
 
+    stealBanner.hidden = true;
     inlineNotice.hidden = true;
     answerForm.hidden = true;
     qActionRow.hidden = true;
 
     if (wasCorrect) {
-      player.score += t.currentPoints;
-      player.correct += 1;
-      SoundFX.correct();
+      if (celebration === "jackpot" || celebration === "steal") {
+        SoundFX.jackpot();
+        triggerCelebration(celebration);
+      } else {
+        SoundFX.correct();
+      }
       renderLetterBoard("solved");
       turnFeedback.className = "turn-feedback is-correct";
-      feedbackMessage.textContent = headline;
-      feedbackSub.textContent = `${player.name} nailed "${t.question.answer}"!`;
     } else {
-      SoundFX.wrong();
+      SoundFX.sadTrombone();
       renderLetterBoard("missed");
       turnFeedback.className = "turn-feedback is-wrong";
-      feedbackMessage.textContent = headline;
-      feedbackSub.textContent = `The answer was: ${t.question.answer}`;
     }
+
+    feedbackMessage.textContent = headline;
+    feedbackSub.textContent = subtext;
 
     renderScoreboard();
 
@@ -852,6 +1088,7 @@
   function finishMatch() {
     clearTimers();
     SoundFX.gameOver();
+    triggerCelebration("podium");
 
     const sorted = [...match.players].sort((a, b) => b.score - a.score || b.correct - a.correct);
     const topScore = sorted[0].score;
@@ -882,7 +1119,8 @@
       nameEl.textContent = p.name;
       const meta = document.createElement("div");
       meta.className = "standing-meta";
-      meta.textContent = `${p.correct}/${p.turns} correct • ${p.hintsUsed} hints used`;
+      const stealStr = p.steals > 0 ? ` • ${p.steals} ${p.steals === 1 ? "steal" : "steals"}` : "";
+      meta.textContent = `${p.correct}/${p.turns} correct${stealStr} • ${p.hintsUsed} hints used`;
       info.append(nameEl, meta);
 
       left.append(rank, info);
@@ -1230,7 +1468,7 @@
   // ==========================================================================
   populateCategorySelects();
   renderPlayerInputs();
-  updateSoundButton();
+  updateAudioControls();
   updateQuestionCountBadge();
   renderLeaderboard();
 })();
