@@ -5,7 +5,7 @@ Inspired by IBM's 1984 DOS classic *3-K Trivia* (Zee Programming / IBM Personall
 ## Features
 
 - **Local Multiplayer (2–6 players or teams, plus Solo practice)** with editable names and configurable rounds.
-- **3-Reel Category Slot Machine** across 9 categories (*Science, History, Geography, Nature, Sports, Show Business, True Trivia, General, and Las Vegas Trivia*) plus **Jokers** that narrow your choices and multiply points (`2×` or `3×`).
+- **3-Reel Category Slot Machine** across **13 categories** (the 8 classic 3-K Trivia topics plus 5 Vegas categories: *Las Vegas Trivia, Casino Games, Vegas Movies, Vegas Entertainment,* and *Vegas Legends & Lore*) with a **Vegas Night Only** deck filter and **Jokers** (`2×` or `3×`).
 - **Letter Blank Board & Paid Hints:** displays exact word breaks and blank character tiles; buy letter hints in exchange for deducting points.
 - **Countdown Timer:** adjustable per-question countdown clock (`20s` / `30s` / `45s` / `60s` / `Off`) with visual warning bar.
 - **Forgiving Answer Checker:** ignores capitalization, punctuation, leading articles ("the/a/an"), and minor spelling typos while keeping numbers exact.
@@ -19,7 +19,7 @@ Inspired by IBM's 1984 DOS classic *3-K Trivia* (Zee Programming / IBM Personall
 
 - `index.html` — The **screen layouts** (Setup, Slot Machine & Question board, Game Over, Question Manager, Hall of Fame).
 - `style.css` — The **retro-modern visual design** (arcade cabinet styling, slot reels, glowing letter tiles, countdown bar).
-- `questions.js` — The **95 built-in starter questions** across all 9 categories (including Las Vegas Trivia).
+- `questions.js` — The **215 built-in starter questions** across all 13 categories (including 95 Vegas-themed questions!).
 - `storage.js` — The **local browser storage layer** (saves your custom questions and Hall of Fame scores).
 - `sound.js` — Synthesized retro sound effects (no external audio files needed).
 - `app.js` — The **game engine** (slot machine logic, letter blanks, hints, timer, forgiving answer checker, and screen navigation).

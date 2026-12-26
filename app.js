@@ -32,6 +32,7 @@
   // Setup DOM
   const playerCountPicker = $("player-count-picker");
   const playerNamesList = $("player-names-list");
+  const deckSelect = $("deck-select");
   const roundsSelect = $("rounds-select");
   const timerSelect = $("timer-select");
   const stealSelect = $("steal-select");
@@ -349,6 +350,7 @@
 
     match = {
       players,
+      deckMode: deckSelect.value, // "all" | "vegas" | "classic"
       totalRounds: Number(roundsSelect.value),
       timerSeconds: Number(timerSelect.value),
       stealEnabled: stealSelect.value === "on",
@@ -443,7 +445,13 @@
   // 3-REEL SLOT MACHINE & JOKER MECHANIC
   // ==========================================================================
   function getAvailableCategories() {
-    const withQuestions = CATEGORIES.filter((cat) =>
+    let pool = CATEGORIES;
+    if (match && match.deckMode === "vegas") {
+      pool = VEGAS_CATEGORIES;
+    } else if (match && match.deckMode === "classic") {
+      pool = CLASSIC_CATEGORIES;
+    }
+    const withQuestions = pool.filter((cat) =>
       questionBank.some((q) => q.category === cat)
     );
     return withQuestions.length > 0 ? withQuestions : [...new Set(questionBank.map((q) => q.category))];

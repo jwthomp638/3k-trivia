@@ -34,7 +34,7 @@
 
         <nav class="top-nav" aria-label="Main navigation">
           <button class="nav-btn active" data-view="setup">🎰 Game Setup</button>
-          <button class="nav-btn" data-view="manager">🗂️ Questions (<span id="nav-q-count">95</span>)</button>
+          <button class="nav-btn" data-view="manager">🗂️ Questions (<span id="nav-q-count">215</span>)</button>
           <button class="nav-btn" data-view="leaderboard">🏆 Hall of Fame</button>
           <div class="audio-controls" aria-label="Audio controls">
             <button class="nav-btn sound-btn" id="sfx-toggle-btn" title="Toggle Vegas Sound Effects">
@@ -99,6 +99,15 @@
           <div class="panel-header">
             <h3>2. House Rules</h3>
             <span class="pill pill-gold">Showtime</span>
+          </div>
+
+          <div class="setting-group">
+            <label class="field-label" for="deck-select">Category Pack on the Slot Reels</label>
+            <select id="deck-select" class="input-field">
+              <option value="all" selected>All 13 Categories (215 Questions — Full Mix)</option>
+              <option value="vegas">🎰 Vegas Night Only (5 Vegas Categories — 95 Questions)</option>
+              <option value="classic">📺 Classic 3-K Mix (8 Classic Categories — 120 Questions)</option>
+            </select>
           </div>
 
           <div class="setting-group">
