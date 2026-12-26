@@ -1125,7 +1125,7 @@
   });
 
   qmResetBtn.addEventListener("click", () => {
-    if (!confirm("Reset your question bank back to the 80 built-in starter questions?")) return;
+    if (!confirm(`Reset your question bank back to the ${DEFAULT_QUESTIONS.length} built-in starter questions?`)) return;
     questionBank = Storage.resetQuestions();
     updateQuestionCountBadge();
     resetManagerForm();

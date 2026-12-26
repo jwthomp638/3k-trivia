@@ -1,18 +1,33 @@
 // Browser local storage layer (acts like two small local tables: Questions & Hall of Fame)
 const STORAGE_KEYS = {
   QUESTIONS: "3k_trivia_questions_v1",
+  KNOWN_DEFAULTS: "3k_trivia_known_defaults_v1",
   LEADERBOARD: "3k_trivia_leaderboard_v1",
   SOUND: "3k_trivia_sound_v1"
 };
 
 const Storage = {
-  // Load active question bank (falls back to DEFAULT_QUESTIONS on first launch)
+  // Load active question bank (automatically merges any newly added built-in questions)
   getQuestions() {
+    const allDefaultIds = DEFAULT_QUESTIONS.map((q) => q.id);
     try {
       const saved = localStorage.getItem(STORAGE_KEYS.QUESTIONS);
       if (saved) {
         const parsed = JSON.parse(saved);
         if (Array.isArray(parsed) && parsed.length > 0) {
+          const knownRaw = localStorage.getItem(STORAGE_KEYS.KNOWN_DEFAULTS);
+          const knownIds = new Set(knownRaw ? JSON.parse(knownRaw) : parsed.map((q) => q.id));
+          const existingIds = new Set(parsed.map((q) => q.id));
+          const brandNewDefaults = DEFAULT_QUESTIONS.filter(
+            (q) => !knownIds.has(q.id) && !existingIds.has(q.id)
+          ).map((q) => ({ ...q, aliases: [...(q.aliases || [])] }));
+
+          if (brandNewDefaults.length > 0) {
+            const merged = [...parsed, ...brandNewDefaults];
+            this.saveQuestions(merged);
+            localStorage.setItem(STORAGE_KEYS.KNOWN_DEFAULTS, JSON.stringify(allDefaultIds));
+            return merged;
+          }
           return parsed;
         }
       }
@@ -25,6 +40,10 @@ const Storage = {
   saveQuestions(questions) {
     try {
       localStorage.setItem(STORAGE_KEYS.QUESTIONS, JSON.stringify(questions));
+      localStorage.setItem(
+        STORAGE_KEYS.KNOWN_DEFAULTS,
+        JSON.stringify(DEFAULT_QUESTIONS.map((q) => q.id))
+      );
     } catch (err) {
       console.warn("Could not save questions:", err);
     }
@@ -32,6 +51,7 @@ const Storage = {
 
   resetQuestions() {
     localStorage.removeItem(STORAGE_KEYS.QUESTIONS);
+    localStorage.removeItem(STORAGE_KEYS.KNOWN_DEFAULTS);
     return this.getQuestions();
   },
 

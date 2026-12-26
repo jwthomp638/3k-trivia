@@ -1,4 +1,4 @@
-// Classic 8 categories from IBM's 1984 3-K Trivia, updated with modern questions.
+// Classic 8 categories from IBM's 1984 3-K Trivia + Las Vegas Trivia!
 const CATEGORIES = [
   "Science",
   "History",
@@ -7,7 +7,8 @@ const CATEGORIES = [
   "Sports",
   "Show Business",
   "True Trivia",
-  "General"
+  "General",
+  "Las Vegas Trivia"
 ];
 
 const DEFAULT_QUESTIONS = [
@@ -105,5 +106,22 @@ const DEFAULT_QUESTIONS = [
   { id: "gen-7", category: "General", question: "Who wrote the dystopian novel '1984'?", answer: "George Orwell", aliases: ["Orwell"] },
   { id: "gen-8", category: "General", question: "Which classic board game features properties named Boardwalk and Park Place?", answer: "Monopoly", aliases: [] },
   { id: "gen-9", category: "General", question: "What two-word Italian phrase describes pasta cooked firm to the bite?", answer: "Al Dente", aliases: [] },
-  { id: "gen-10", category: "General", question: "What three-letter Morse code distress signal consists of three dots, three dashes, and three dots?", answer: "SOS", aliases: [] }
+  { id: "gen-10", category: "General", question: "What three-letter Morse code distress signal consists of three dots, three dashes, and three dots?", answer: "SOS", aliases: [] },
+
+  // === LAS VEGAS TRIVIA (15) ===
+  { id: "veg-1", category: "Las Vegas Trivia", question: "Which famous 1946 Las Vegas Strip resort was backed by Bugsy Siegel and named after his girlfriend's nickname?", answer: "Flamingo", aliases: ["The Flamingo", "Flamingo Hotel", "Flamingo Las Vegas"] },
+  { id: "veg-2", category: "Las Vegas Trivia", question: "Which historic downtown Las Vegas casino is home to the neon cowboy sign nicknamed 'Vegas Vic'?", answer: "Pioneer Club", aliases: ["The Pioneer Club", "Pioneer"] },
+  { id: "veg-3", category: "Las Vegas Trivia", question: "Who designed the iconic 'Welcome to Fabulous Las Vegas' neon sign erected in 1959?", answer: "Betty Willis", aliases: ["Willis"] },
+  { id: "veg-4", category: "Las Vegas Trivia", question: "Which classic Strip hotel hosted Frank Sinatra and the Rat Pack in its famous Copa Room during the 1960s?", answer: "Sands", aliases: ["The Sands", "Sands Hotel", "Sands Casino"] },
+  { id: "veg-5", category: "Las Vegas Trivia", question: "Which reclusive billionaire bought the Desert Inn in 1967 and went on to acquire several major Las Vegas casinos?", answer: "Howard Hughes", aliases: ["Hughes"] },
+  { id: "veg-6", category: "Las Vegas Trivia", question: "Which 1989 Steve Wynn resort launched the modern megaresort era on the Strip with an erupting sidewalk volcano?", answer: "Mirage", aliases: ["The Mirage"] },
+  { id: "veg-7", category: "Las Vegas Trivia", question: "Which famous illusionist duo headlined at The Mirage for over a decade with their white tigers?", answer: "Siegfried and Roy", aliases: ["Siegfried & Roy", "Siegfried Roy"] },
+  { id: "veg-8", category: "Las Vegas Trivia", question: "Which legendary Strip resort, opened in 1966 by Jay Sarno, was themed around ancient Rome?", answer: "Caesars Palace", aliases: ["Caesars", "Caesar's Palace"] },
+  { id: "veg-9", category: "Las Vegas Trivia", question: "What was the name of the very first hotel-casino built on what is now the Las Vegas Strip, opening in 1941?", answer: "El Rancho Vegas", aliases: ["El Rancho"] },
+  { id: "veg-10", category: "Las Vegas Trivia", question: "Which historic downtown Las Vegas street is covered by a giant LED video canopy known as the 'Experience'?", answer: "Fremont Street", aliases: ["Fremont"] },
+  { id: "veg-11", category: "Las Vegas Trivia", question: "Which flamboyant pianist known as 'Mr. Showmanship' became a Las Vegas legend and opened his own museum there in 1979?", answer: "Liberace", aliases: ["Wladziu Valentino Liberace"] },
+  { id: "veg-12", category: "Las Vegas Trivia", question: "Which Strip resort opened in 1998 on the former Dunes site and is famous for its choreographed musical fountains?", answer: "Bellagio", aliases: ["The Bellagio"] },
+  { id: "veg-13", category: "Las Vegas Trivia", question: "Which pyramid-shaped Las Vegas resort projects the world's strongest beam of light straight into the night sky?", answer: "Luxor", aliases: ["The Luxor", "Luxor Hotel", "Luxor Las Vegas"] },
+  { id: "veg-14", category: "Las Vegas Trivia", question: "Which downtown casino at 1 Fremont Street, opened in 1906, is the oldest continuously operating hotel-casino in Las Vegas?", answer: "Golden Gate", aliases: ["Golden Gate Hotel", "Golden Gate Casino", "Hotel Nevada"] },
+  { id: "veg-15", category: "Las Vegas Trivia", question: "Which legendary singer performed over 600 consecutive sold-out shows at the International Hotel (later Las Vegas Hilton) starting in 1969?", answer: "Elvis Presley", aliases: ["Elvis", "Presley"] }
 ];
