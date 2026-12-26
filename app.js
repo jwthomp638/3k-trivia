@@ -25,6 +25,7 @@
   const navBtns = document.querySelectorAll(".nav-btn[data-view]");
   const sfxToggleBtn = $("sfx-toggle-btn");
   const musicToggleBtn = $("music-toggle-btn");
+  const nextTrackBtn = $("next-track-btn");
   const volumeSlider = $("volume-slider");
   const navQCount = $("nav-q-count");
   const celebrationCanvas = $("celebration-canvas");
@@ -138,12 +139,18 @@
   function updateAudioControls() {
     const sfxOn = SoundFX.isSfxEnabled();
     const musicOn = SoundFX.isMusicEnabled();
+    const track = SoundFX.getCurrentTrack();
+
     sfxToggleBtn.textContent = sfxOn ? "🔊 SFX: ON" : "🔇 SFX: OFF";
     sfxToggleBtn.classList.toggle("is-on", sfxOn);
 
-    musicToggleBtn.textContent = musicOn ? "🎷 Lounge: ON" : "🎷 Lounge: OFF";
+    musicToggleBtn.textContent = musicOn ? `🎷 ${track.title}` : "🎷 Lounge: OFF";
+    musicToggleBtn.title = musicOn
+      ? `Now Playing: ${track.title} by ${track.artist} (Click to pause)`
+      : `Click to play Vegas Lounge Jukebox (${track.title})`;
     musicToggleBtn.classList.toggle("is-on", musicOn);
 
+    nextTrackBtn.title = `Skip to next lounge track (Currently: ${track.title} ${track.index + 1}/${track.total})`;
     volumeSlider.value = String(SoundFX.getVolume());
   }
 
@@ -170,6 +177,15 @@
 
   musicToggleBtn.addEventListener("click", () => {
     SoundFX.toggleMusic();
+    updateAudioControls();
+  });
+
+  nextTrackBtn.addEventListener("click", () => {
+    SoundFX.nextTrack();
+    updateAudioControls();
+  });
+
+  SoundFX.onTrackChange(() => {
     updateAudioControls();
   });
 
