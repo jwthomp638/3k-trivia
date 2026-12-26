@@ -3,26 +3,43 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>3K Trivia — Retro-Modern Edition</title>
+  <title>3K Trivia — Fabulous Retro-Modern Edition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700&family=Righteous&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="app-shell">
-    <!-- Top Navigation Bar -->
-    <header class="top-bar">
-      <div class="brand" id="brand-home" role="button" tabindex="0" title="Return to Setup">
-        <span class="brand-badge">1984 → 2026</span>
-        <h1>3K TRIVIA</h1>
-      </div>
+  <div class="stage-bg" aria-hidden="true"></div>
 
-      <nav class="top-nav" aria-label="Main navigation">
-        <button class="nav-btn active" data-view="setup">Game Setup</button>
-        <button class="nav-btn" data-view="manager">Questions (<span id="nav-q-count">95</span>)</button>
-        <button class="nav-btn" data-view="leaderboard">Hall of Fame</button>
-        <button class="nav-btn sound-btn" id="sound-toggle-btn" title="Toggle Retro Sound Effects">
-          🔊 Sound: ON
-        </button>
-      </nav>
+  <div class="app-shell">
+    <!-- ===================================================== -->
+    <!-- VINTAGE VEGAS MARQUEE HEADER                          -->
+    <!-- ===================================================== -->
+    <header class="top-bar marquee-box">
+      <div class="bulb-strip bulb-strip-top" aria-hidden="true"></div>
+      <div class="bulb-strip bulb-strip-bottom" aria-hidden="true"></div>
+
+      <div class="top-bar-inner">
+        <div class="brand" id="brand-home" role="button" tabindex="0" title="Return to Setup">
+          <div class="vegas-diamond" aria-hidden="true">
+            <span>✦</span>
+          </div>
+          <div class="brand-titles">
+            <span class="brand-kicker">★ WELCOME TO FABULOUS ★</span>
+            <h1>3K TRIVIA</h1>
+          </div>
+        </div>
+
+        <nav class="top-nav" aria-label="Main navigation">
+          <button class="nav-btn active" data-view="setup">🎰 Game Setup</button>
+          <button class="nav-btn" data-view="manager">🗂️ Questions (<span id="nav-q-count">95</span>)</button>
+          <button class="nav-btn" data-view="leaderboard">🏆 Hall of Fame</button>
+          <button class="nav-btn sound-btn" id="sound-toggle-btn" title="Toggle Retro Sound Effects">
+            🔊 Sound: ON
+          </button>
+        </nav>
+      </div>
     </header>
 
     <!-- ===================================================== -->
@@ -30,10 +47,12 @@
     <!-- ===================================================== -->
     <section id="view-setup" class="view active">
       <div class="hero-card">
-        <p class="hero-kicker">RETRO-MODERN PARTY TRIVIA</p>
-        <h2>Spin the Reels. Crack the Blanks. Beat the Clock.</h2>
+        <div class="starburst starburst-left" aria-hidden="true">✦</div>
+        <div class="starburst starburst-right" aria-hidden="true">✦</div>
+        <p class="hero-kicker">★ LIVE FROM THE 1984 LOUNGE ★</p>
+        <h2>Pull the Lever. Flip the Tiles. Beat the Clock!</h2>
         <p class="hero-desc">
-          Inspired by IBM's 1984 DOS classic <em>3-K Trivia</em>. Pull the 3-reel slot machine to roll your categories, watch for <strong>Jokers</strong> that multiply points, buy letter hints when you're stuck, and outscore the table!
+          A campy retro-modern tribute to IBM's classic 1984 <em>3-K Trivia</em>. Spin the 3-reel casino slot machine to pick your category, chase <strong>Double &amp; Triple Jokers</strong>, buy letter hints on the puzzle board, and take home the lounge trophy!
         </p>
       </div>
 
@@ -41,11 +60,11 @@
         <!-- Players / Teams Panel -->
         <div class="panel">
           <div class="panel-header">
-            <h3>1. Players or Teams</h3>
-            <span class="pill">Local Hot-Seat</span>
+            <h3>1. Contestants / Teams</h3>
+            <span class="pill pill-teal">2–6 Hot-Seat</span>
           </div>
 
-          <label class="field-label">How many players / teams?</label>
+          <label class="field-label">How many contestants or teams?</label>
           <div class="segmented" id="player-count-picker">
             <button type="button" class="seg-btn" data-count="1">1 (Solo)</button>
             <button type="button" class="seg-btn active" data-count="2">2</button>
@@ -61,42 +80,42 @@
         <!-- Match Settings Panel -->
         <div class="panel">
           <div class="panel-header">
-            <h3>2. Match Rules</h3>
-            <span class="pill pill-amber">Customizable</span>
+            <h3>2. House Rules</h3>
+            <span class="pill pill-gold">Showtime</span>
           </div>
 
           <div class="setting-group">
-            <label class="field-label" for="rounds-select">Rounds per Player</label>
+            <label class="field-label" for="rounds-select">Rounds per Contestant</label>
             <select id="rounds-select" class="input-field">
-              <option value="3">3 Rounds (Quick Match)</option>
-              <option value="5" selected>5 Rounds (Classic)</option>
-              <option value="8">8 Rounds (Extended)</option>
-              <option value="10">10 Rounds (Marathon)</option>
+              <option value="3">3 Rounds (Quick Lounge Set)</option>
+              <option value="5" selected>5 Rounds (Main Event)</option>
+              <option value="8">8 Rounds (High Roller)</option>
+              <option value="10">10 Rounds (All-Nighter)</option>
             </select>
           </div>
 
           <div class="setting-group">
-            <label class="field-label" for="timer-select">Countdown Timer per Question</label>
+            <label class="field-label" for="timer-select">Countdown Clock per Question</label>
             <select id="timer-select" class="input-field">
-              <option value="20">20 Seconds (Fast)</option>
-              <option value="30" selected>30 Seconds (Standard)</option>
-              <option value="45">45 Seconds (Relaxed)</option>
+              <option value="20">20 Seconds (Lightning)</option>
+              <option value="30" selected>30 Seconds (Classic Show)</option>
+              <option value="45">45 Seconds (Lounge Pace)</option>
               <option value="60">60 Seconds (Casual)</option>
               <option value="0">No Timer (Untimed)</option>
             </select>
           </div>
 
           <div class="rules-summary">
-            <h4>Quick Rules Recap</h4>
+            <h4>✦ Tonight's Payouts ✦</h4>
             <ul>
-              <li>Base question value: <strong>100 pts</strong> (<strong>200 pts</strong> with 1 Joker, <strong>300 pts</strong> with 2 Jokers).</li>
-              <li><strong>Buy Hint:</strong> reveals 1 blank letter and deducts <strong>20%</strong> of the question's starting value.</li>
-              <li><strong>Forgiving Checker:</strong> ignores capitalization, punctuation, and small typos.</li>
+              <li>Standard Spin: <strong>100 pts</strong> • 1 Joker: <strong>200 pts (2×)</strong> • 2 Jokers: <strong>300 pts (3×)</strong>.</li>
+              <li><strong>Buy Hint:</strong> flips 1 tile on the puzzle board for <strong>20%</strong> of the starting value.</li>
+              <li><strong>Forgiving Judge:</strong> ignores capitalization, punctuation, and small typos.</li>
             </ul>
           </div>
 
-          <button id="start-game-btn" class="btn btn-primary btn-large">
-            ▶ START 3K TRIVIA
+          <button id="start-game-btn" class="btn btn-arcade-gold btn-large">
+            ★ STEP RIGHT UP — START SHOW! ★
           </button>
         </div>
       </div>
@@ -110,68 +129,94 @@
       <div class="scoreboard-bar">
         <div class="round-chip" id="round-indicator">ROUND 1 / 5</div>
         <div id="scoreboard-players" class="scoreboard-players"></div>
-        <button id="quit-match-btn" class="btn btn-ghost btn-small" title="End current game">
-          Exit Match
+        <button id="quit-match-btn" class="btn btn-arcade-ghost btn-small" title="End current game">
+          Leave Table
         </button>
       </div>
 
       <!-- Turn Banner -->
       <div class="turn-banner">
-        <span class="turn-label">UP NEXT:</span>
+        <span class="turn-badge">ON STAGE</span>
         <strong id="active-player-name">Player 1</strong>
-        <span id="turn-instruction" class="turn-instruction">Pull the lever to spin the category reels!</span>
+        <span id="turn-instruction" class="turn-instruction">Pull the red handle to spin the reels!</span>
       </div>
 
-      <!-- PHASE A: 3-REEL SLOT MACHINE -->
-      <div id="phase-slot" class="slot-cabinet">
-        <div class="slot-marquee">
-          <span>★ CATEGORY SLOT MACHINE ★</span>
-          <span id="joker-status-banner" class="joker-status" hidden>★ JOKER ACTIVE — DOUBLE POINTS! ★</span>
-        </div>
+      <!-- PHASE A: VINTAGE VEGAS 3-REEL SLOT MACHINE + PHYSICAL LEVER -->
+      <div id="phase-slot" class="slot-stage">
+        <div class="slot-cabinet-wrap">
+          <div class="slot-cabinet marquee-box">
+            <div class="bulb-strip bulb-strip-top" aria-hidden="true"></div>
+            <div class="bulb-strip bulb-strip-bottom" aria-hidden="true"></div>
 
-        <div class="reels-row" id="reels-row">
-          <button type="button" class="reel-window" data-reel="0" disabled>
-            <span class="reel-num">REEL 1</span>
-            <span class="reel-value">READY</span>
-            <span class="reel-sub">Pull lever to spin</span>
-          </button>
-          <button type="button" class="reel-window" data-reel="1" disabled>
-            <span class="reel-num">REEL 2</span>
-            <span class="reel-value">READY</span>
-            <span class="reel-sub">Pull lever to spin</span>
-          </button>
-          <button type="button" class="reel-window" data-reel="2" disabled>
-            <span class="reel-num">REEL 3</span>
-            <span class="reel-value">READY</span>
-            <span class="reel-sub">Pull lever to spin</span>
-          </button>
-        </div>
+            <div class="slot-marquee">
+              <span class="slot-title">✦ FABULOUS CATEGORY REELS ✦</span>
+              <span id="joker-status-banner" class="joker-status" hidden>★ JOKER ACTIVE — DOUBLE POINTS! ★</span>
+            </div>
 
-        <div class="slot-controls">
-          <button id="pull-lever-btn" class="btn btn-primary btn-large">
-            🎰 PULL LEVER [SPACE]
+            <div class="slot-bezel">
+              <div class="payline" aria-hidden="true"></div>
+              <div class="reels-row" id="reels-row">
+                <button type="button" class="reel-window" data-reel="0" disabled>
+                  <span class="reel-num">REEL 1</span>
+                  <span class="reel-value">READY</span>
+                  <span class="reel-sub">Pull the handle!</span>
+                </button>
+                <button type="button" class="reel-window" data-reel="1" disabled>
+                  <span class="reel-num">REEL 2</span>
+                  <span class="reel-value">READY</span>
+                  <span class="reel-sub">Pull the handle!</span>
+                </button>
+                <button type="button" class="reel-window" data-reel="2" disabled>
+                  <span class="reel-num">REEL 3</span>
+                  <span class="reel-value">READY</span>
+                  <span class="reel-sub">Pull the handle!</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="slot-controls">
+              <button id="pull-lever-btn" class="btn btn-arcade-red btn-large">
+                🎰 PULL LEVER [SPACE]
+              </button>
+              <p id="slot-helper-text" class="helper-text">
+                Click the red handle on the right (or hit Space) — watch for <strong>JOKERS</strong>!
+              </p>
+            </div>
+          </div>
+
+          <!-- Physical Red Ball-Top Slot Machine Lever Handle -->
+          <button
+            type="button"
+            id="slot-lever-handle"
+            class="slot-lever-assembly"
+            title="Pull the slot machine lever!"
+            aria-label="Pull the slot machine lever"
+          >
+            <span class="lever-mount"></span>
+            <span class="lever-arm-pivot">
+              <span class="lever-shaft"></span>
+              <span class="lever-knob"></span>
+            </span>
+            <span class="lever-caption">PULL!</span>
           </button>
-          <p id="slot-helper-text" class="helper-text">
-            Watch for the <strong>JOKER</strong> — it narrows your choices and multiplies your points!
-          </p>
         </div>
       </div>
 
-      <!-- PHASE B: QUESTION, LETTER BLANKS, HINTS & TIMER -->
+      <!-- PHASE B: TV GAME-SHOW PUZZLE BOARD, HINTS & TIMER -->
       <div id="phase-question" class="question-cabinet" hidden>
         <div class="q-meta-bar">
           <div class="q-badges">
-            <span id="q-category-badge" class="pill pill-cyan">SCIENCE</span>
-            <span id="q-joker-badge" class="pill pill-amber" hidden>★ 2X JOKER</span>
+            <span id="q-category-badge" class="pill pill-teal">SCIENCE</span>
+            <span id="q-joker-badge" class="pill pill-pink" hidden>★ 2X JOKER</span>
           </div>
 
           <div class="q-stats">
             <div class="points-box">
-              <span class="stat-label">WORTH</span>
+              <span class="stat-label">JACKPOT</span>
               <span id="q-points-value" class="stat-value">100 PTS</span>
             </div>
             <div class="timer-box" id="timer-box">
-              <span class="stat-label">TIME</span>
+              <span class="stat-label">CLOCK</span>
               <span id="timer-text" class="stat-value">00:30</span>
             </div>
           </div>
@@ -182,18 +227,18 @@
           <div class="timer-fill" id="timer-fill"></div>
         </div>
 
-        <!-- Question Text -->
+        <!-- Question Card -->
         <div class="q-prompt-box">
           <p id="q-text" class="q-text"></p>
         </div>
 
-        <!-- Letter Blank Board -->
+        <!-- TV Puzzle-Board Letter Tiles -->
         <div class="blanks-section">
           <div class="blanks-header">
-            <span class="blanks-label">ANSWER BLANKS</span>
+            <span class="blanks-label">✦ PUZZLE BOARD ✦</span>
             <span id="blanks-meta" class="blanks-meta"></span>
           </div>
-          <div id="letter-board" class="letter-board" aria-label="Answer letter blanks"></div>
+          <div id="letter-board" class="letter-board" aria-label="Answer letter tiles"></div>
         </div>
 
         <!-- Player Answer Input Form -->
@@ -205,18 +250,18 @@
             placeholder="Type your answer and press Enter..."
             spellcheck="false"
           />
-          <button type="submit" id="submit-answer-btn" class="btn btn-primary">
-            Submit Answer
+          <button type="submit" id="submit-answer-btn" class="btn btn-arcade-gold">
+            LOCK IN ANSWER
           </button>
         </form>
 
         <!-- Action Row: Buy Hint / Give Up -->
         <div class="q-action-row" id="q-action-row">
-          <button type="button" id="buy-hint-btn" class="btn btn-amber">
+          <button type="button" id="buy-hint-btn" class="btn btn-arcade-teal">
             💡 Buy Letter Hint (-20 pts)
           </button>
-          <button type="button" id="give-up-btn" class="btn btn-ghost">
-            Pass / Reveal Answer
+          <button type="button" id="give-up-btn" class="btn btn-arcade-ghost">
+            Pass / Reveal Board
           </button>
         </div>
 
@@ -224,7 +269,7 @@
         <div id="turn-feedback" class="turn-feedback" hidden>
           <p id="feedback-message" class="feedback-message"></p>
           <p id="feedback-sub" class="feedback-sub"></p>
-          <button type="button" id="next-turn-btn" class="btn btn-primary btn-large">
+          <button type="button" id="next-turn-btn" class="btn btn-arcade-gold btn-large">
             Next Turn →
           </button>
         </div>
@@ -235,21 +280,24 @@
     <!-- VIEW 3: GAME OVER / FINAL PODIUM                      -->
     <!-- ===================================================== -->
     <section id="view-gameover" class="view">
-      <div class="panel gameover-panel">
-        <p class="hero-kicker">MATCH COMPLETE</p>
+      <div class="panel gameover-panel marquee-box">
+        <div class="bulb-strip bulb-strip-top" aria-hidden="true"></div>
+        <div class="bulb-strip bulb-strip-bottom" aria-hidden="true"></div>
+
+        <p class="hero-kicker">★ THAT'S A WRAP! ★</p>
         <h2 id="winner-headline">🏆 Player 1 Wins!</h2>
         <p id="winner-subtext" class="helper-text"></p>
 
         <div id="final-standings" class="standings-list"></div>
 
         <div class="gameover-actions">
-          <button id="play-again-btn" class="btn btn-primary btn-large">
-            ↻ Play Again (Same Players)
+          <button id="play-again-btn" class="btn btn-arcade-gold btn-large">
+            ↻ Encore Match (Same Contestants)
           </button>
-          <button id="new-setup-btn" class="btn btn-secondary">
-            Change Players / Rules
+          <button id="new-setup-btn" class="btn btn-arcade-teal">
+            Change Contestants / Rules
           </button>
-          <button id="goto-leaderboard-btn" class="btn btn-ghost">
+          <button id="goto-leaderboard-btn" class="btn btn-arcade-ghost">
             🏆 View Hall of Fame
           </button>
         </div>
@@ -265,7 +313,7 @@
         <div class="panel">
           <div class="panel-header">
             <h3 id="qm-form-title">Add New Trivia Question</h3>
-            <button type="button" id="qm-cancel-edit" class="btn btn-ghost btn-small" hidden>
+            <button type="button" id="qm-cancel-edit" class="btn btn-arcade-ghost btn-small" hidden>
               Cancel Edit
             </button>
           </div>
@@ -290,7 +338,7 @@
             </div>
 
             <div class="setting-group">
-              <label class="field-label" for="qm-answer">Primary Answer (shown in letter blanks)</label>
+              <label class="field-label" for="qm-answer">Primary Answer (shown on puzzle board)</label>
               <input
                 type="text"
                 id="qm-answer"
@@ -310,7 +358,7 @@
               />
             </div>
 
-            <button type="submit" id="qm-save-btn" class="btn btn-primary">
+            <button type="submit" id="qm-save-btn" class="btn btn-arcade-gold">
               + Save Question
             </button>
           </form>
@@ -320,17 +368,17 @@
           <div class="qm-utilities">
             <h4>Backup &amp; Restore</h4>
             <p class="helper-text">
-              Your custom questions are automatically saved in this browser. Export a backup file anytime to share or move them.
+              Your custom questions are saved in this browser automatically. Export a backup anytime.
             </p>
             <div class="utility-btns">
-              <button type="button" id="qm-export-btn" class="btn btn-secondary btn-small">
+              <button type="button" id="qm-export-btn" class="btn btn-arcade-teal btn-small">
                 ⬇ Export JSON
               </button>
-              <label class="btn btn-secondary btn-small file-label">
+              <label class="btn btn-arcade-teal btn-small file-label">
                 ⬆ Import JSON
                 <input type="file" id="qm-import-input" accept=".json" hidden />
               </label>
-              <button type="button" id="qm-reset-btn" class="btn btn-danger btn-small">
+              <button type="button" id="qm-reset-btn" class="btn btn-arcade-red btn-small">
                 ↺ Reset to Defaults
               </button>
             </div>
@@ -340,7 +388,7 @@
         <!-- Question Browser / Table -->
         <div class="panel">
           <div class="panel-header">
-            <h3>Question Bank (<span id="qm-filtered-count">0</span>)</h3>
+            <h3>Question Vault (<span id="qm-filtered-count">0</span>)</h3>
           </div>
 
           <div class="qm-filters">
@@ -364,13 +412,16 @@
     <!-- VIEW 5: HALL OF FAME LEADERBOARD                      -->
     <!-- ===================================================== -->
     <section id="view-leaderboard" class="view">
-      <div class="panel">
+      <div class="panel marquee-box">
+        <div class="bulb-strip bulb-strip-top" aria-hidden="true"></div>
+        <div class="bulb-strip bulb-strip-bottom" aria-hidden="true"></div>
+
         <div class="panel-header">
           <div>
             <h3>🏆 3K Trivia Hall of Fame</h3>
-            <p class="helper-text">Top scores saved in this browser across all matches.</p>
+            <p class="helper-text">Top lounge legends saved in this browser across all matches.</p>
           </div>
-          <button type="button" id="clear-leaderboard-btn" class="btn btn-danger btn-small">
+          <button type="button" id="clear-leaderboard-btn" class="btn btn-arcade-red btn-small">
             Clear Hall of Fame
           </button>
         </div>

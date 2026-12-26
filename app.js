@@ -45,6 +45,7 @@
   const jokerStatusBanner = $("joker-status-banner");
   const reelButtons = Array.from(document.querySelectorAll(".reel-window"));
   const pullLeverBtn = $("pull-lever-btn");
+  const slotLeverHandle = $("slot-lever-handle");
   const slotHelperText = $("slot-helper-text");
 
   // Question DOM
@@ -73,8 +74,8 @@
   // Inline miss notice right below the answer form
   const inlineNotice = document.createElement("p");
   inlineNotice.className = "helper-text";
-  inlineNotice.style.color = "var(--coral)";
-  inlineNotice.style.fontWeight = "600";
+  inlineNotice.style.color = "var(--pink)";
+  inlineNotice.style.fontWeight = "700";
   inlineNotice.style.marginBottom = "12px";
   inlineNotice.hidden = true;
   answerForm.insertAdjacentElement("afterend", inlineNotice);
@@ -280,15 +281,17 @@
 
     pullLeverBtn.disabled = false;
     pullLeverBtn.hidden = false;
+    slotLeverHandle.disabled = false;
+    slotLeverHandle.classList.remove("pulled");
     slotHelperText.innerHTML =
-      "Watch for the <strong>JOKER</strong> — it narrows your choices and multiplies your points!";
+      "Click the red handle on the right (or hit Space) — watch for <strong>JOKERS</strong>!";
 
     reelButtons.forEach((btn, i) => {
       btn.disabled = true;
       btn.className = "reel-window";
       btn.querySelector(".reel-num").textContent = `REEL ${i + 1}`;
       btn.querySelector(".reel-value").textContent = "READY";
-      btn.querySelector(".reel-sub").textContent = "Pull lever to spin";
+      btn.querySelector(".reel-sub").textContent = "Pull the handle!";
     });
   }
 
@@ -345,7 +348,15 @@
 
     match.phase = "slot-spinning";
     pullLeverBtn.disabled = true;
-    turnInstruction.textContent = "Spinning the reels...";
+    slotLeverHandle.disabled = true;
+    slotLeverHandle.classList.add("pulled");
+    turnInstruction.textContent = "Reels are spinning — good luck!";
+
+    // Spring the red ball-top handle back upright after the pull
+    const springTimeout = setTimeout(() => {
+      slotLeverHandle.classList.remove("pulled");
+    }, 440);
+    slotTimerIds.push(springTimeout);
 
     const outcome = rollSlotOutcome();
     match.slotResult = outcome;
@@ -429,6 +440,7 @@
   }
 
   pullLeverBtn.addEventListener("click", pullLever);
+  slotLeverHandle.addEventListener("click", pullLever);
 
   reelButtons.forEach((btn, idx) => {
     btn.addEventListener("click", () => {
@@ -535,18 +547,19 @@
       : `💡 Min Points Floor (${t.minPoints} pts)`;
   }
 
-  function renderLetterBoard(mode) {
+  function renderLetterBoard(mode, newlyRevealedIndex = -1) {
     // mode: "playing" | "solved" | "missed"
     const t = match.turn;
     const ans = t.question.answer;
 
     const wordCount = ans.trim().split(/\s+/).length;
     const letterCount = t.maskIndices.length;
-    blanksMeta.textContent = `${wordCount} ${wordCount === 1 ? "word" : "words"} • ${letterCount} characters`;
+    blanksMeta.textContent = `${wordCount} ${wordCount === 1 ? "word" : "words"} • ${letterCount} tiles`;
 
     letterBoard.innerHTML = "";
     let currentWordEl = document.createElement("div");
     currentWordEl.className = "word-group";
+    let waveIndex = 0;
 
     for (let i = 0; i < ans.length; i++) {
       const ch = ans[i];
@@ -570,12 +583,25 @@
       } else if (mode === "solved") {
         tile.classList.add("solved");
         tile.textContent = ch;
+        if (!t.revealedIndices.has(i)) {
+          tile.classList.add("flip-in");
+          tile.style.animationDelay = `${waveIndex * 45}ms`;
+          waveIndex += 1;
+        }
       } else if (mode === "missed") {
         tile.classList.add(t.revealedIndices.has(i) ? "hinted" : "missed");
         tile.textContent = ch;
+        if (!t.revealedIndices.has(i)) {
+          tile.classList.add("flip-in");
+          tile.style.animationDelay = `${waveIndex * 45}ms`;
+          waveIndex += 1;
+        }
       } else if (t.revealedIndices.has(i)) {
         tile.classList.add("hinted");
         tile.textContent = ch;
+        if (i === newlyRevealedIndex) {
+          tile.classList.add("flip-in");
+        }
       } else {
         tile.textContent = "";
       }
@@ -602,7 +628,7 @@
 
     SoundFX.hintReveal();
     updatePointsAndHintUI();
-    renderLetterBoard("playing");
+    renderLetterBoard("playing", revealIdx);
     answerInput.focus();
   }
 
@@ -723,7 +749,7 @@
     if (!guess) return;
 
     if (isAnswerMatch(guess, match.turn.question)) {
-      concludeTurn(true, `CORRECT! +${match.turn.currentPoints} POINTS!`);
+      concludeTurn(true, `★ DING DING DING! +${match.turn.currentPoints} POINTS! ★`);
     } else {
       // Wrong guess while clock is still running: small penalty, let them retry or buy a hint
       SoundFX.wrong();
@@ -986,7 +1012,7 @@
       top.className = "qm-item-top";
 
       const badge = document.createElement("span");
-      badge.className = "pill pill-cyan";
+      badge.className = "pill pill-teal";
       badge.textContent = q.category;
 
       const actions = document.createElement("div");
@@ -994,7 +1020,7 @@
 
       const editBtn = document.createElement("button");
       editBtn.type = "button";
-      editBtn.className = "btn btn-secondary btn-small";
+      editBtn.className = "btn btn-arcade-teal btn-small";
       editBtn.textContent = "Edit";
       editBtn.addEventListener("click", () => {
         qmEditId.value = q.id;
@@ -1010,7 +1036,7 @@
 
       const delBtn = document.createElement("button");
       delBtn.type = "button";
-      delBtn.className = "btn btn-danger btn-small";
+      delBtn.className = "btn btn-arcade-red btn-small";
       delBtn.textContent = "Delete";
       delBtn.addEventListener("click", () => {
         if (!confirm(`Delete this question?\n\n"${q.question}"`)) return;
